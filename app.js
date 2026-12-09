@@ -34,9 +34,16 @@
      iPad Safari では ユーザーの さいしょの タップで AudioContext を つくる
      --------------------------------------------------------- */
   const Sound = {
-    ctx: null, master: null, noiseBuf: null,
+    ctx: null, master: null, noiseBuf: null, tagUnlocked: false,
     init() {
       try {
+        // iPad / iPhone の Safari は、サイレント（しょうおん）モードだと Web Audio が なりません。
+        // 「playback」に すると、しょうおんモードでも こうかおんが なります（iOS 16.4 いこう）。
+        if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+          try { navigator.audioSession.type = 'playback'; } catch (e) { /* noop */ }
+        }
+        // ふるい iOS むけ：むおんの <audio> を 1かい ならして おなじ こうかを えます
+        if (!navigator.audioSession && !this.tagUnlocked) this.unlockWithTag();
         if (!this.ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
@@ -56,7 +63,30 @@
           const d = this.noiseBuf.getChannelData(0);
           for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
         }
-        if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') this.ctx.resume();
+        // がめんロックや アプリの きりかえで とまった ときも、つぎの タップで さいかい
+        if (this.ctx.state !== 'running') {
+          const r = this.ctx.resume();
+          if (r && r.catch) r.catch(() => { /* noop */ });
+        }
+      } catch (e) { /* noop */ }
+    },
+    unlockWithTag() {
+      try {
+        const n = 800; // 0.1びょうの むおん（8kHz・8bit・モノラル の WAV）
+        const buf = new ArrayBuffer(44 + n);
+        const v = new DataView(buf);
+        const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+        w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+        w(36, 'data'); v.setUint32(40, n, true);
+        for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+        const a = document.createElement('audio');
+        a.setAttribute('playsinline', '');
+        a.src = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+        const p = a.play();
+        if (p && p.then) p.then(() => { this.tagUnlocked = true; }).catch(() => { /* つぎの タップで もういちど */ });
+        else this.tagUnlocked = true;
       } catch (e) { /* noop */ }
     },
     get ok() { return data.sound && !!this.ctx; },
@@ -144,14 +174,15 @@
     }
   };
 
-  const unlockEvents = ['touchend', 'click', 'pointerdown', 'keydown'];
-  function unlockAudio() {
+  // iOS では「ゆびを はなした とき（touchend / click）」が ユーザー そうさとして みとめられます。
+  // ゆびが ふれた しゅんかん（タッチの pointerdown）では おとを はじめられないので つかいません。
+  // とまって しまった ときに そなえて、タップの たびに じゅんびを たしかめます。
+  function unlockAudio(e) {
+    if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
+    if (Sound.ctx && Sound.ctx.state === 'running' && (Sound.tagUnlocked || navigator.audioSession)) return;
     Sound.init();
-    if (Sound.ctx && Sound.ctx.state === 'running') {
-      unlockEvents.forEach(ev => document.removeEventListener(ev, unlockAudio, true));
-    }
   }
-  unlockEvents.forEach(ev => document.addEventListener(ev, unlockAudio, true));
+  ['touchend', 'click', 'pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, true));
 
   function renderSoundBtn() {
     const on = data.sound;
