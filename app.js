@@ -375,6 +375,14 @@
   function renderStart() {
     const got = MONSTERS.filter(m => data.collection[m.id]).length;
     $('#zukanCount').textContent = `${got}/${MONSTERS.length}`;
+    $$('.course').forEach(b => {
+      const c = b.dataset.course;
+      let el = b.querySelector('.cgot');
+      if (!el) { el = document.createElement('span'); el.className = 'cgot'; b.appendChild(el); }
+      const g = courseGot(c), all = courseMonsters(c).length;
+      el.textContent = `${g}/${all}`;
+      el.classList.toggle('full', g === all);
+    });
     const n = data.history.length;
     $('#record').textContent = n ? `かえした たまご ${n}こ` : '';
   }
@@ -471,9 +479,16 @@
     return steps;
   }
 
-  function pickMonster() {
-    const notYet = MONSTERS.filter(m => !data.collection[m.id]);
-    return pick(notYet.length ? notYet : MONSTERS);
+  const COURSES = ['hosu', 'from10', 'guided', 'self'];
+  const courseMonsters = c => MONSTERS.filter(m => m.course === c);
+  const courseGot = c => courseMonsters(c).filter(m => data.collection[m.id]).length;
+  const monById = id => MONSTERS.find(m => m.id === id);
+
+  // そのコースの なかまから、まだ 会っていない 子を ゆうせんして えらぶ
+  function pickMonster(course) {
+    const list = courseMonsters(course);
+    const notYet = list.filter(m => !data.collection[m.id]);
+    return pick(notYet.length ? notYet : list);
   }
 
   function startGame(course) {
@@ -486,7 +501,7 @@
       missList: [],
       input: '',
       locked: false,
-      mon: pickMonster(),
+      mon: pickMonster(course),
       t0: Date.now()
     };
     $('#quizEgg').innerHTML = eggSVG('qe', game.mon.egg);
@@ -700,6 +715,10 @@
       ? '全部 1回で 正かい！ すごい！'
       : '10問 クリア！ よく がんばったね！';
     if (isSpeed()) stat += `\n速く 言えた 数 ${game.fast}/${SET_SIZE}`;
+    const cg = courseGot(game.course), ca = courseMonsters(game.course).length;
+    stat += cg === ca && isNew
+      ? `\n「${COURSE_NAME[game.course]}」の なかま コンプリート！`
+      : `\n「${COURSE_NAME[game.course]}」の なかま ${cg}/${ca}`;
     $('#hatchStat').textContent = stat;
     $('#newBadge').classList.toggle('show', isNew);
 
@@ -730,11 +749,18 @@
   /* ---------------------------------------------------------
      ずかん
      --------------------------------------------------------- */
+  const TAB_NAME = { hosu: '合わせて 10', from10: '10から 引く', guided: '練習', self: 'チャレンジ' };
+  let zukanTab = 'hosu';
   function renderZukan() {
     const got = MONSTERS.filter(m => data.collection[m.id]).length;
     $('#zukanGot').textContent = got;
     $('#zukanAll').textContent = MONSTERS.length;
+    $('#zukanTabs').innerHTML = COURSES.map((c, k) =>
+      `<button class="ztab pop t-${c} ${c === zukanTab ? 'on' : ''}" data-act="ztab" data-course="${c}">
+        <span class="zt-no">${k + 1}</span>${TAB_NAME[c]} <span class="zt-got">${courseGot(c)}/${courseMonsters(c).length}</span>
+      </button>`).join('');
     $('#zukanGrid').innerHTML = MONSTERS.map((m, i) => {
+      if (m.course !== zukanTab) return '';
       const n = data.collection[m.id] || 0;
       return `<button class="zcard pop ${n ? 'got' : 'unknown'}" data-act="zcard" data-i="${i}">
         <span class="zno">${i + 1}</span>
@@ -788,7 +814,7 @@
      --------------------------------------------------------- */
   const actions = {
     course: b => startGame(b.dataset.course),
-    zukan: () => show('zukan'),
+    zukan: () => { if (game && game.course) zukanTab = game.course; show('zukan'); },
     top: () => show('start'),
     again: () => startGame(game ? game.course : 'guided'),
     back: () => {
@@ -800,6 +826,7 @@
     del: () => delKey(),
     ok: () => submit(),
     zcard: b => openZukanCard(+b.dataset.i),
+    ztab: b => { zukanTab = b.dataset.course; renderZukan(); },
     close: () => closeModal(),
     quit: () => { closeModal(); show('start'); }
   };
@@ -845,13 +872,13 @@
     FX.init();
     renderTitle();
     renderSoundBtn();
-    $('#ceggEasy').innerHTML = eggSVG('ce1', MONSTERS[1].egg, false);
-    $('#ceggHard').innerHTML = eggSVG('ce2', MONSTERS[0].egg, false);
-    $('#ceggA').innerHTML = eggSVG('ce3', MONSTERS[9].egg, false);
-    $('#ceggB').innerHTML = eggSVG('ce4', MONSTERS[3].egg, false);
+    $('#ceggA').innerHTML = eggSVG('ce3', monById('mofuran').egg, false);
+    $('#ceggB').innerHTML = eggSVG('ce4', monById('stegon').egg, false);
+    $('#ceggEasy').innerHTML = eggSVG('ce1', monById('trikeran').egg, false);
+    $('#ceggHard').innerHTML = eggSVG('ce2', monById('gaorex').egg, false);
     $$('.cegg .egg-svg').forEach(s => s.classList.remove('idle'));
-    $('#decoL').innerHTML = renderMonster(MONSTERS[0]);
-    $('#decoR').innerHTML = renderMonster(MONSTERS[7]);
+    $('#decoL').innerHTML = renderMonster(monById('gaorex'));
+    $('#decoR').innerHTML = renderMonster(monById('poyorin'));
     show('start');
   }
   init();

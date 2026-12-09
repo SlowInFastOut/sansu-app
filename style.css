@@ -888,3 +888,35 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
 .hint .dots { display: flex; width: 100%; max-width: 13em; }
 .hint .dots i { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1; max-width: .9em; box-sizing: border-box; }
 .hint .dots i:nth-child(6) { margin-left: .3em; }
+
+/* ===== コースごとの なかま（40たい） ===== */
+.course .cgot {
+  position: absolute; top: -.7em; right: .5em;
+  background: #fff; color: var(--ink);
+  border: 3px solid currentColor; border-radius: 999px;
+  padding: .05em .55em; font-size: .85em; font-weight: 900;
+  box-shadow: 0 3px 0 rgba(43, 34, 64, .25);
+}
+.course .cgot::before { content: "なかま "; font-size: .8em; }
+.course .cgot.full { background: #ffd23f; }
+.course .cgot.full::after { content: " ★"; color: #e68a00; }
+
+.ztabs { display: flex; gap: 1.4vmin; justify-content: center; flex: none; flex-wrap: wrap; }
+.ztab {
+  display: flex; align-items: center; gap: .4em;
+  padding: .35em .9em; border-radius: 999px;
+  font-weight: 900; font-size: clamp(14px, 2.3vmin, 22px);
+  background: rgba(255, 255, 255, .7); color: var(--ink-soft);
+  --sh: rgba(43, 34, 64, .15); white-space: nowrap;
+}
+.ztab .zt-no { display: inline-flex; width: 1.5em; height: 1.5em; border-radius: 50%; align-items: center; justify-content: center; background: #fff; color: var(--ink); font-size: .85em; }
+.ztab .zt-got { font-size: .85em; opacity: .85; }
+.ztab.on { color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
+.ztab.on.t-hosu { background: linear-gradient(#ff9fc4, #ff5c99); --sh: #c93d75; }
+.ztab.on.t-from10 { background: linear-gradient(#7cc8ff, #3a8dff); --sh: #2462c7; }
+.ztab.on.t-guided { background: linear-gradient(#6ae9a4, #2dbd6b); --sh: #1c8a4a; }
+.ztab.on.t-self { background: linear-gradient(#ffb066, #ff7a2e); --sh: #c2511a; }
+.zgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+@media (orientation: portrait) {
+  .zgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+}
