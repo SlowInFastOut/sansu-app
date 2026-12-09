@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="たまご引き算">
+  <meta name="application-name" content="たまご引き算">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#5ec3ff">
+  <title>たまごを かえそう！ 引き算</title>
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+  <div id="app">
+    <!-- はいけい -->
+    <div class="clouds" aria-hidden="true">
+      <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    </div>
+    <svg id="ground" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="smoke"><circle cx="790" cy="60" r="16"/><circle cx="805" cy="40" r="12"/><circle cx="782" cy="28" r="9"/></g>
+      <path d="M690 190 L770 80 Q790 68 810 80 L900 190Z" fill="#a0715a"/>
+      <path d="M770 80 Q790 68 810 80 L800 100 L790 90 L778 104Z" fill="#ff7a3d"/>
+      <path d="M0 200 Q120 130 260 180 Q380 120 520 175 Q660 130 800 170 Q900 140 1000 165 L1000 300 L0 300Z" fill="#7fdc8a"/>
+      <path d="M0 240 Q160 190 330 230 Q500 185 680 228 Q840 190 1000 220 L1000 300 L0 300Z" fill="#4fc46d"/>
+      <g class="palm" transform="translate(110 150)">
+        <path d="M0 0 Q6 40 -2 90" stroke="#9a6b3f" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M0 0 Q-30 -18 -56 4 Q-28 -4 0 0Z M0 0 Q30 -20 58 2 Q28 -4 0 0Z M0 0 Q-12 -30 -36 -34 Q-12 -14 0 0Z M0 0 Q14 -30 40 -32 Q14 -12 0 0Z" fill="#2fa85a"/>
+      </g>
+      <g class="palm" transform="translate(930 170) scale(.8)">
+        <path d="M0 0 Q6 40 -2 90" stroke="#9a6b3f" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M0 0 Q-30 -18 -56 4 Q-28 -4 0 0Z M0 0 Q30 -20 58 2 Q28 -4 0 0Z M0 0 Q-12 -30 -36 -34 Q-12 -14 0 0Z M0 0 Q14 -30 40 -32 Q14 -12 0 0Z" fill="#2fa85a"/>
+      </g>
+      <g fill="#ffe66d"><circle cx="300" cy="262" r="6"/><circle cx="560" cy="270" r="5"/><circle cx="720" cy="258" r="6"/></g>
+      <g fill="#ff8fb8"><circle cx="240" cy="272" r="5"/><circle cx="470" cy="262" r="6"/><circle cx="860" cy="270" r="5"/></g>
+    </svg>
+
+    <header class="topbar">
+      <button class="chip hide" id="btnBack" data-act="back" aria-label="もどる">
+        <svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>もどる</span>
+      </button>
+      <div class="top-title" id="topTitle"></div>
+      <button class="chip" id="btnSound" data-act="sound" aria-label="音">
+        <svg viewBox="0 0 24 24" id="sndIcon"></svg>
+        <span id="sndLabel">音 あり</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- ===== スタート ===== -->
+      <section id="screen-start" class="screen active">
+        <div class="deco-mon left" id="decoL" aria-hidden="true"></div>
+        <div class="deco-mon right" id="decoR" aria-hidden="true"></div>
+        <div class="title">
+          <div class="sub1">きょうりゅう・モンスターの</div>
+          <h1 id="titleH1">たまごを かえそう！</h1>
+          <p class="lead">さくらんぼ計算で 引き算を といて、たまごを 温めよう</p>
+        </div>
+        <div class="courses">
+          <button class="course c1 pop" data-act="course" data-course="hosu">
+            <span class="cstep">1</span>
+            <div class="cname"><span class="cegg" id="ceggA"></span>合わせて 10</div>
+            <div class="cdesc">いくつと いくつで 10？</div>
+            <div class="cex">
+              <span class="root">10<span class="cherry"><svg class="stems" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M50 0 L23 30 M50 0 L77 30"/></svg><span class="berry"><span class="slot done c-cl">8</span></span><span class="berry right"><span class="slot c-cr">?</span></span></span></span>
+            </div>
+          </button>
+          <button class="course c2 pop" data-act="course" data-course="from10">
+            <span class="cstep">2</span>
+            <div class="cname"><span class="cegg" id="ceggB"></span>10から 引く</div>
+            <div class="cdesc">10から 引いて いくつ？</div>
+            <div class="cex nocherry">10<span class="op">−</span>3</div>
+          </button>
+          <button class="course easy pop" data-act="course" data-course="guided">
+            <span class="cstep">3</span>
+            <div class="cname"><span class="cegg" id="ceggEasy"></span>練習</div>
+            <div class="cdesc">ヒントを 見ながら とこう</div>
+            <div class="cex">
+              <span class="root">13<span class="cherry"><svg class="stems" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M50 0 L23 30 M50 0 L77 30"/></svg><span class="berry"><span class="slot done c-cl">10</span></span><span class="berry right"><span class="slot done c-cr">3</span></span></span></span><span class="op">−</span>6
+            </div>
+          </button>
+          <button class="course hard pop" data-act="course" data-course="self">
+            <span class="cstep">4</span>
+            <div class="cname"><span class="cegg" id="ceggHard"></span>チャレンジ</div>
+            <div class="cdesc">自分で 分けて とこう</div>
+            <div class="cex">
+              <span class="root">15<span class="cherry"><svg class="stems" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M50 0 L23 30 M50 0 L77 30"/></svg><span class="berry"><span class="slot c-cl">?</span></span><span class="berry right"><span class="slot c-cr">?</span></span></span></span><span class="op">−</span>8
+            </div>
+          </button>
+        </div>
+        <div class="start-bottom">
+          <button class="btn-zukan pop" data-act="zukan">
+            <svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z M20 4h-4a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4z" fill="currentColor"/></svg>
+            ずかん <span class="zc" id="zukanCount">0/20</span>
+          </button>
+          <div class="record" id="record"></div>
+        </div>
+      </section>
+
+      <!-- ===== もんだい ===== -->
+      <section id="screen-quiz" class="screen">
+        <div class="prob panel" id="prob">
+          <div id="msg" class="msg"></div>
+          <div class="qcount">問題 <b id="qNo">1</b> / 10</div>
+          <div class="formula" id="formula">
+            <span class="root"><span class="n1" id="qa">13</span><span class="cherry"><svg class="stems" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M50 0 L23 30 M50 0 L77 30"/></svg><span class="berry"><span class="slot c-cl" id="sCl"></span></span><span class="berry right"><span class="slot c-cr" id="sCr"></span></span></span></span><span class="op">−</span><span class="n2" id="qb">6</span><span class="op">=</span><span class="slot c-fin" id="sFin"></span>
+          </div>
+          <div class="steps">
+            <div class="line" id="line1"><span class="mark">①</span><span class="c-cl" id="l1ten">10</span><span class="op">−</span><span class="n2" id="l1b">6</span><span class="op">=</span><span class="slot c-s1" id="sS1"></span></div>
+            <div class="line" id="line2"><span class="mark">②</span><span class="c-s1" id="l2a">4</span><span class="op">+</span><span class="c-cr" id="l2b">3</span><span class="op">=</span><span class="slot c-fin" id="sS2"></span></div>
+          </div>
+        </div>
+        <div class="eggarea panel">
+          <div class="egg-stage"><div class="egg-holder" id="quizEgg"></div></div>
+          <div class="hint" id="hint"></div>
+          <div class="gauge">
+            <span class="glabel">なかまゲージ</span>
+            <div class="gauge-bar">
+              <div class="gauge-fill" id="gFill"></div>
+              <div class="gauge-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <span class="gnum" id="gNum">0/10</span>
+          </div>
+        </div>
+        <div class="pad panel" id="pad">
+          <button class="key" data-act="key" data-k="1" style="--c:#ff6f91;--d:#d64470">1</button>
+          <button class="key" data-act="key" data-k="2" style="--c:#ff9a3d;--d:#cf6a12">2</button>
+          <button class="key" data-act="key" data-k="3" style="--c:#f6b800;--d:#c58e00">3</button>
+          <button class="key" data-act="key" data-k="4" style="--c:#3ccf7a;--d:#1f9a55">4</button>
+          <button class="key" data-act="key" data-k="5" style="--c:#22bccd;--d:#138896">5</button>
+          <button class="key" data-act="key" data-k="6" style="--c:#4a90ff;--d:#2563d1">6</button>
+          <button class="key" data-act="key" data-k="7" style="--c:#8b6bff;--d:#5c3fd6">7</button>
+          <button class="key" data-act="key" data-k="8" style="--c:#cc66ff;--d:#9634c9">8</button>
+          <button class="key" data-act="key" data-k="9" style="--c:#ff66c4;--d:#c93d93">9</button>
+          <button class="key del" data-act="del">消す</button>
+          <button class="key" data-act="key" data-k="0" style="--c:#7a8cff;--d:#4d5bd1">0</button>
+          <button class="key ok" data-act="ok">決定</button>
+        </div>
+      </section>
+
+      <!-- ===== たまごが かえる ===== -->
+      <section id="screen-hatch" class="screen">
+        <div class="hatch-text" id="hatchText">あれれ？ たまごが…！</div>
+        <div class="hatch-stage">
+          <div class="rays"></div>
+          <div class="egg-holder" id="hatchEgg"></div>
+          <div class="hatch-mon" id="hatchMon"></div>
+        </div>
+        <div class="hatch-result panel" id="hatchResult">
+          <div class="new-badge" id="newBadge">新しい なかま！</div>
+          <div class="hatch-name"><span id="hatchName"></span> が 生まれた！</div>
+          <div class="hatch-desc" id="hatchDesc"></div>
+          <div class="hatch-stat" id="hatchStat"></div>
+          <div class="hatch-btns">
+            <button class="btn pop b-green" data-act="again">もう一度</button>
+            <button class="btn pop b-purple" data-act="zukan">ずかんを 見る</button>
+            <button class="btn pop b-white" data-act="top">はじめに もどる</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ずかん ===== -->
+      <section id="screen-zukan" class="screen">
+        <div class="zhead">
+          <h2>ずかん</h2>
+          <div class="zcount-all">集めた なかま <b id="zukanGot">0</b> / <span id="zukanAll">20</span></div>
+        </div>
+        <div class="zgrid" id="zukanGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+  <div id="flash"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <script src="monsters.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
