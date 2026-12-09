@@ -875,3 +875,16 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
 @media (prefers-reduced-motion: reduce) {
   .cloud, .palm, #ground .smoke circle, .title h1 .ch { animation: none; }
 }
+
+/* ===== よこがめん（iPad よこ）の ちょうせい ===== */
+@media (orientation: landscape) {
+  /* カードを すこし ひろげて、せつめいの 文字を カードの なかに おさめる */
+  .courses { gap: 1.5vw; }
+  .course { width: min(23vw, 300px); padding-left: 1.4vmin; padding-right: 1.4vmin; }
+  .course .cdesc { font-size: .76em; padding: .2em .6em; max-width: 100%; box-sizing: border-box; }
+}
+
+/* 10この まるは ふきだしの はばに あわせて ちいさく なる */
+.hint .dots { display: flex; width: 100%; max-width: 13em; }
+.hint .dots i { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1; max-width: .9em; box-sizing: border-box; }
+.hint .dots i:nth-child(6) { margin-left: .3em; }
