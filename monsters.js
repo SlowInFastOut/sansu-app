@@ -157,7 +157,7 @@
       }
     },
     {
-      id: 'burakey', name: 'ブラキー', color: '#20b9aa',
+      id: 'burakey', name: 'ナガクビン', color: '#20b9aa',
       desc: '長ーい 首で 高い 木の 実を 取ってくれる やさしい 子。',
       egg: ['#dcfff8', '#2ec4b6'],
       draw(p) {
@@ -230,22 +230,25 @@
       }
     },
     {
-      id: 'poyorin', name: 'ポヨリン', color: '#2fb4e6',
-      desc: 'ぷるぷる ポヨーン！ どんな 形にも へんしん できるよ。',
-      egg: ['#e0fbff', '#3fc4f0'],
+      id: 'poyorin', name: 'ポヨリン', color: '#9a6bf0',
+      desc: 'ぷるぷる ポヨーン！ ぶどうゼリーの 子。おさらの 上で おどるのが 大すき。',
+      egg: ['#f1e6ff', '#a67cf5'],
       draw(p) {
         return {
-          defs: rg(p + 'b', '#c4fbff', '#2fb4e6'),
+          defs: rg(p + 'b', '#e4d2ff', '#8a5ae8'),
           body: `
-          <path d="M100 64 Q90 44 100 28 Q110 44 100 64Z" fill="#ffd23f" ${S}/>
-          <path d="M30 170 Q28 108 64 80 Q100 52 136 80 Q172 108 170 170 Q150 182 130 172 Q115 184 100 174 Q85 184 70 172 Q50 182 30 170Z" fill="url(#${p}b)" ${S}/>
-          <ellipse cx="62" cy="104" rx="10" ry="20" fill="#fff" opacity=".65" transform="rotate(35 62 104)"/>
-          <circle cx="146" cy="138" r="7" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>
-          <circle cx="56" cy="148" r="5" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>
-          <circle cx="138" cy="104" r="3.5" fill="#fff" opacity=".7"/>
-          ${eye(82, 118, 11)}${eye(120, 118, 11)}
-          ${mouth(101, 138, 18, 8)}
-          ${cheeks(64, 138, 140)}`
+          <ellipse cx="100" cy="174" rx="76" ry="13" fill="#fff" ${S}/>
+          <path d="M42 168 Q38 124 50 96 Q58 78 100 78 Q142 78 150 96 Q162 124 158 168 Q100 180 42 168Z" fill="url(#${p}b)" ${S}/>
+          <path d="M72 82 Q70 66 86 66 Q90 54 100 56 Q112 52 116 66 Q132 66 128 82 Q100 90 72 82Z" fill="#fff" ${S}/>
+          <path d="M101 50 Q104 36 116 30" fill="none" stroke="#5a8a2a" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="100" cy="50" r="10" fill="#ff4f6d" ${S}/>
+          <circle cx="97" cy="46" r="3" fill="#fff" opacity=".8"/>
+          <ellipse cx="60" cy="118" rx="8" ry="18" fill="#fff" opacity=".6" transform="rotate(15 60 118)"/>
+          <circle cx="144" cy="132" r="6" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>
+          <circle cx="138" cy="108" r="3.5" fill="#fff" opacity=".7"/>
+          ${eye(82, 122, 11)}${eye(120, 122, 11)}
+          ${mouth(101, 142, 18, 8)}
+          ${cheeks(64, 138, 146)}`
         };
       }
     },
@@ -981,7 +984,7 @@
       }
     },
     {
-      id: 'mekazauru', name: 'メカザウル', color: '#5a6ee0',
+      id: 'mekazauru', name: 'ロボザウル', color: '#5a6ee0',
       desc: 'ずっと 先の 時代から 来た ロボット きょうりゅう。むねの ボタンで 音楽が 流れるよ。',
       egg: ['#eef0ff', '#7a8cff'],
       draw(p) {
