@@ -991,7 +991,7 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
 .cue { display: block; margin-top: .35em; padding-top: .35em; border-top: 2px dashed #ffe08a; font-size: .8em; line-height: 1.45; color: var(--parent); }
 .cue i { font-style: normal; background: var(--parent); color: #fff; border-radius: 999px; padding: .05em .6em; margin-right: .4em; font-size: .85em; white-space: nowrap; }
 
-/* 2人で おさえる */
+/* 手の マークを おさえる */
 .hold, .hold-skip { display: none; }
 .holding .hold {
   position: absolute; top: 50%; z-index: 3;
@@ -1009,6 +1009,8 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
 .hold span { pointer-events: none; }
 .hold.child { --who: var(--child); left: 6%; }
 .hold.parent { --who: var(--parent); right: 6%; }
+#screen-hatch.holding.solo .hold.parent { display: none; }
+.holding.solo .hold.child { left: auto; right: 6%; }
 .holding .hold.on { background: var(--who); color: #fff; transform: scale(.93); }
 .holding .hold-skip.show { display: block; position: absolute; bottom: 0; right: 0; z-index: 3; font-size: clamp(14px, 2vmin, 20px); }
 #screen-hatch.holding.held .hold, #screen-hatch.holding.held .hold-skip { display: none; }
@@ -1019,5 +1021,6 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
   .course.wide { font-size: clamp(14px, 3vw, 24px); }
   #screen-hatch.holding .egg-holder { bottom: 34%; }
   .holding .hold { top: auto; bottom: 8%; margin: 0; width: min(34vmin, 280px); height: min(34vmin, 280px); }
+  .holding.solo .hold.child { right: calc(50% - min(17vmin, 140px)); }
   .holding .hold-skip.show { left: 50%; right: auto; transform: translateX(-50%); }
 }

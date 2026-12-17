@@ -10,7 +10,8 @@
   const pick = a => a[rand(a.length)];
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const { MONSTERS, renderMonster } = window;
-  const SET_SIZE = 10;
+  // たまごが かえるまでの 問題数（さくらんぼの コースは 1問が 長いので 5問）
+  const SET_SIZE = { hosu: 10, from10: 10, guided: 5, self: 5, oyako: 5 };
 
   /* ---------------------------------------------------------
      ほぞん（localStorage）
@@ -430,7 +431,7 @@
     // 11〜18 − 1けた で くりさがりの ある もんだい（げんかほう で とく）
     const list = [];
     for (let a = 11; a <= 18; a++) for (let b = 2; b <= 9; b++) if (a - 10 < b) list.push({ a, b });
-    return shuffle(list).slice(0, SET_SIZE).map(p => ({ ...p, ones: p.a - 10, ten: 10 - p.b, ans: p.a - p.b }));
+    return shuffle(list).slice(0, SET_SIZE[course]).map(p => ({ ...p, ones: p.a - 10, ten: 10 - p.b, ans: p.a - p.b }));
   }
 
   // 1もんを だんかいに わける
@@ -516,6 +517,10 @@
       t0: Date.now()
     };
     $('#quizEgg').innerHTML = eggSVG('qe', game.mon.egg);
+    const size = SET_SIZE[course];
+    $('#qAll').textContent = size;
+    $('#gTicks').innerHTML = '<i></i>'.repeat(size);
+    $('#gTicks').style.gridTemplateColumns = `repeat(${size}, 1fr)`;
     updateGauge();
     show('quiz');
     showProblem();
@@ -708,9 +713,10 @@
   }
 
   function updateGauge() {
-    const n = game ? game.idx : 0;
-    $('#gFill').style.width = (n / SET_SIZE * 100) + '%';
-    $('#gNum').textContent = `${n}/${SET_SIZE}`;
+    const n = game.idx;
+    const size = SET_SIZE[game.course];
+    $('#gFill').style.width = (n / size * 100) + '%';
+    $('#gNum').textContent = `${n}/${size}`;
   }
 
   function showMsg(text, type) {
@@ -795,7 +801,7 @@
 
     const egg = $('#quizEgg .egg-svg');
     restartClass(egg, 'wiggle');
-    setCracks(egg, game.idx);
+    setCracks(egg, game.idx / SET_SIZE[game.course] * CRACKS.length);
     updateGauge();
     restartClass($('.gauge'), 'bump');
 
@@ -805,7 +811,7 @@
     later(() => FX.burst(ex, ey, 26, 0.8), 150);
 
     later(() => {
-      if (game.idx >= SET_SIZE) startHatch();
+      if (game.idx >= SET_SIZE[game.course]) startHatch();
       else showProblem();
     }, isSpeed() ? 1100 : 1800);
   }
@@ -850,7 +856,7 @@
     $('#hatchEgg').innerHTML = eggSVG('he', m.egg);
     const egg = $('#hatchEgg .egg-svg');
     egg.classList.remove('idle');
-    setCracks(egg, SET_SIZE);
+    setCracks(egg, CRACKS.length);
     $('#hatchMon').innerHTML = renderMonster(m);
     $('#hatchText').textContent = 'あれれ？ たまごが…！';
     $('#hatchName').textContent = m.name;
@@ -858,8 +864,8 @@
     $('#hatchDesc').textContent = m.desc;
     let stat = game.miss === 0
       ? '全部 1回で 正かい！ すごい！'
-      : '10問 クリア！ よく がんばったね！';
-    if (isSpeed()) stat += `\n速く 言えた 数 ${game.fast}/${SET_SIZE}`;
+      : `${SET_SIZE[game.course]}問 クリア！ よく がんばったね！`;
+    if (isSpeed()) stat += `\n速く 言えた 数 ${game.fast}/${SET_SIZE[game.course]}`;
     const cg = courseGot(game.course), ca = courseMonsters(game.course).length;
     stat += cg === ca && isNew
       ? `\n「${COURSE_NAME[game.course]}」の なかま コンプリート！`
@@ -868,7 +874,7 @@
     $('#newBadge').classList.toggle('show', isNew);
 
     show('hatch');
-    if (game.course === 'oyako') Hold.start(() => openEgg(egg)); else openEgg(egg);
+    Hold.start(game.course === 'oyako', () => openEgg(egg));
   }
 
   function openEgg(egg) {
@@ -898,13 +904,16 @@
   }
 
   /* ---------------------------------------------------------
-     親子コース：2人で 同時に おさえて たまごを かえす
+     手の マークを おさえて たまごを かえす（親子コースは 2人で 同時に）
      --------------------------------------------------------- */
   const Hold = {
-    NEED: 1300, // 2人で おさえつづける 時間
-    done: null, timer: 0, on: { child: new Set(), parent: new Set() },
-    start(done) {
+    NEED: 1300, // おさえつづける 時間
+    pair: false, done: null, timer: 0, on: { child: new Set(), parent: new Set() },
+    start(pair, done) {
+      this.pair = pair;
       this.done = done;
+      $('#screen-hatch').classList.toggle('solo', !pair);
+      $('#holdC span').textContent = pair ? '子ども' : 'おさえてね';
       this.on.child.clear(); this.on.parent.clear();
       $('#screen-hatch').classList.add('holding');
       $('#holdSkip').classList.remove('show');
@@ -932,12 +941,14 @@
       $('#holdC').classList.toggle('on', c);
       $('#holdP').classList.toggle('on', p);
       clearTimeout(this.timer);
-      $('.hatch-stage').classList.toggle('charging', c && p);
-      $('#hatchText').textContent = c && p ? 'そのまま… そのまま…！'
+      const ready = c && (p || !this.pair);
+      $('.hatch-stage').classList.toggle('charging', ready);
+      $('#hatchText').textContent = ready ? 'そのまま… そのまま…！'
+        : !this.pair ? '手の マークを おさえてね！'
         : c ? 'おうちの 人も おさえてね！'
         : p ? '子どもも おさえてね！'
         : '2人で 手を おさえてね！';
-      if (c && p) this.timer = later(() => this.finish(), this.NEED);
+      if (ready) this.timer = later(() => this.finish(), this.NEED);
     },
     finish() {
       if (!this.active()) return;

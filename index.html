@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" type="image/png" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <div id="app">
@@ -114,7 +114,7 @@
           <div id="msg" class="msg"></div>
           <div class="turn" id="turn"></div>
           <button class="replay" id="btnReplay" data-act="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>もう一度 見る</button>
-          <div class="qcount">問題 <b id="qNo">1</b> / 10</div>
+          <div class="qcount">問題 <b id="qNo">1</b> / <span id="qAll">10</span></div>
           <div class="formula" id="formula">
             <span class="root"><span class="n1" id="qa">13</span><span class="cherry"><svg class="stems" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M50 0 L23 30 M50 0 L77 30"/></svg><span class="berry"><span class="slot c-cl" id="sCl"></span></span><span class="berry right"><span class="slot c-cr" id="sCr"></span></span></span></span><span class="op">−</span><span class="n2" id="qb">6</span><span class="op">=</span><span class="slot c-fin" id="sFin"></span>
           </div>
@@ -130,7 +130,7 @@
             <span class="glabel">なかまゲージ</span>
             <div class="gauge-bar">
               <div class="gauge-fill" id="gFill"></div>
-              <div class="gauge-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="gauge-ticks" id="gTicks"></div>
             </div>
             <span class="gnum" id="gNum">0/10</span>
           </div>
@@ -193,7 +193,7 @@
   <div id="flash"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
 
-  <script src="monsters.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="monsters.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
