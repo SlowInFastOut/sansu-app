@@ -135,6 +135,10 @@
       this.tone(1318.5, t, 0.16, { type: 'triangle', vol: 0.18 });
       this.tone(1760, t + 0.08, 0.22, { type: 'triangle', vol: 0.18 });
     },
+    land() {
+      if (!this.ok) return;
+      this.tone(988, this.ctx.currentTime, 0.12, { type: 'triangle', vol: 0.1, slide: 1318 });
+    },
     crack() {
       if (!this.ok) return;
       const t = this.ctx.currentTime + 0.12;
@@ -351,6 +355,7 @@
 
   function show(name) {
     clearTimers();
+    Fly.stop();
     current = name;
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
     $('#btnBack').classList.toggle('hide', name === 'start');
@@ -513,8 +518,111 @@
   const curStep = () => game.steps[game.step];
   const curSlot = () => $('#' + curStep().slot);
 
+  /* ---------------------------------------------------------
+     数字が もとの 場所から 式へ とんでいく アニメーション
+     --------------------------------------------------------- */
+  const Fly = {
+    DUR: 700,      // 1つの 数字が とぶ 時間
+    GAP: 780,      // つぎの 数字が とび出すまで
+    KEEP: 1600,    // 点線を のこす 時間
+    raf: 0, timers: [], layer: null, waiting: [],
+    reduced: window.matchMedia('(prefers-reduced-motion: reduce)'),
+
+    // list: [{ from, to, sx, bow }]  sx=出発する 横の 位置（0〜1）、bow=よこへの ふくらみ
+    play(list, { delay = 0, hideNow = false } = {}) {
+      this.stop();
+      if (!list.length) return;
+      this.layer = document.createElement('div');
+      this.layer.className = 'fly-layer';
+      document.body.appendChild(this.layer);
+      if (hideNow && !this.reduced.matches) list.forEach(f => this.hide($(f.to)));
+      list.forEach((f, i) => this.wait(() => this.launch(f), delay + i * this.GAP));
+      const end = delay + (list.length - 1) * this.GAP + this.DUR + this.KEEP;
+      this.wait(() => this.layer.classList.add('out'), end);
+      this.wait(() => this.stop(), end + 450);
+    },
+    wait(fn, ms) { this.timers.push(setTimeout(fn, ms)); },
+    hide(el) { el.classList.add('fly-wait'); this.waiting.push(el); },
+
+    launch(f) {
+      const src = $(f.from), dst = $(f.to), layer = this.layer;
+      const still = this.reduced.matches;
+      const cs = getComputedStyle(dst);
+      const size = parseFloat(cs.fontSize);
+      const grow = parseFloat(getComputedStyle(src).fontSize) / size;
+      const color = cs.color;
+      const num = document.createElement('span');
+      num.className = 'fly-num';
+      num.textContent = dst.textContent;
+      num.style.cssText = `color:${color};font-size:${size}px`;
+      if (!still) { this.hide(dst); layer.appendChild(num); restartClass(src, 'fly-from'); }
+
+      const DOTS = 11;
+      let shown = 0;
+      const t0 = performance.now();
+      const frame = now => {
+        if (this.layer !== layer) return;
+        const t = still ? 1 : Math.min(1, Math.max(0, (now - t0) / this.DUR));
+        const k = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const r = src.getBoundingClientRect();
+        const x0 = r.left + r.width * (f.sx === undefined ? 0.5 : f.sx), y0 = r.top + r.height / 2;
+        const [x1, y1] = centerOf(dst);
+        const cx = (x0 + x1) / 2 + (f.bow || 0) * Math.hypot(x1 - x0, y1 - y0), cy = (y0 + y1) / 2;
+        const at = u => [
+          (1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx + u * u * x1,
+          (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * cy + u * u * y1
+        ];
+        while (shown < DOTS && (shown + 1) / (DOTS + 1) <= k) {
+          const [dx, dy] = at(++shown / (DOTS + 1));
+          const d = document.createElement('i');
+          d.style.cssText = `left:${dx}px;top:${dy}px;background:${color}`;
+          layer.appendChild(d);
+        }
+        const [x, y] = at(k);
+        num.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${(grow + (1 - grow) * k) * (1 + 0.25 * Math.sin(Math.PI * k))})`;
+        if (t < 1) { requestAnimationFrame(frame); return; }
+        num.remove();
+        dst.classList.remove('fly-wait');
+        if (!still) { restartClass(dst, 'fly-land'); Sound.land(); }
+      };
+      requestAnimationFrame(frame);
+    },
+
+    // とちゅうで 止めても、数字は かならず 見える ように もどす
+    stop() {
+      this.timers.forEach(clearTimeout);
+      this.timers = [];
+      if (this.layer) this.layer.remove();
+      this.layer = null;
+      this.waiting.forEach(el => el.classList.remove('fly-wait'));
+      this.waiting = [];
+      $$('.fly-from, .fly-land').forEach(el => el.classList.remove('fly-from', 'fly-land'));
+    }
+  };
+  window.addEventListener('resize', () => Fly.stop());
+
+  // いまの 手順で つかう 数字が どこから 来たか
+  const FLIGHTS = {
+    sCr: [{ from: '#qa', to: '#sCl', sx: 0.3, bow: -0.2 }],
+    sS1: [{ from: '#sCl', to: '#l1ten', bow: -0.25 }, { from: '#qb', to: '#l1b', bow: 0.2 }],
+    sS2: [{ from: '#sS1', to: '#l2a', bow: 0.1 }, { from: '#sCr', to: '#l2b', bow: 0.3 }]
+  };
+  const isCherry = () => game.course === 'guided' || game.course === 'self';
+  const flights = () => (isCherry() && FLIGHTS[curStep().slot]) || [];
+
+  // 「練習」は いつでも、「チャレンジ」は まちがえた あとだけ 見られる
+  function updateReplay() {
+    const on = !game.locked && flights().length > 0 && (game.course === 'guided' || game.stepMiss > 0);
+    $('#btnReplay').classList.toggle('show', on);
+  }
+  function replayFly() {
+    if (!game || game.locked || current !== 'quiz' || !flights().length) return;
+    Fly.play(flights());
+  }
+
   function showProblem() {
     const p = game.probs[game.idx];
+    Fly.stop();
     $('#qa').textContent = p.a;
     $('#qb').textContent = p.b;
     $('#l1b').textContent = p.b;
@@ -547,6 +655,9 @@
     curSlot().classList.add('active');
     updateAnswer();
     updateHint();
+    updateReplay();
+    // はじめの 1問は 画面が 出てくるのを まってから
+    if (game.course === 'guided') Fly.play(flights(), { delay: s.line ? 150 : 550, hideNow: true });
     game.stepT0 = performance.now();
   }
 
@@ -612,6 +723,8 @@
   function onStepCorrect() {
     const s = curStep();
     const el = curSlot();
+    Fly.stop();
+    $('#btnReplay').classList.remove('show');
     el.classList.remove('active', 'empty', 'shake');
     el.textContent = s.val;
     el.classList.add('done');
@@ -630,7 +743,10 @@
     showMsg(pick(STEP_PRAISE), 'good');
     const [x, y] = centerOf(el);
     FX.burst(x, y, 14, 0.6);
-    later(activateStep, 550);
+    // 正かいした あとに、分けた 数字を さくらんぼへ とばす
+    const split = game.course === 'guided' && s.slot === 'sCr';
+    if (split) Fly.play([{ from: '#qa', to: '#sCr', sx: 0.75, bow: 0.2 }], { hideNow: true });
+    later(activateStep, split ? 1100 : 550);
   }
 
   function onQuestionDone(s, lastEl, fast) {
@@ -679,6 +795,8 @@
     game.input = '';
     updateAnswer();
     updateHint();
+    updateReplay();
+    if (game.course === 'self') Fly.play(flights(), { delay: 500 });
   }
 
   /* ---------------------------------------------------------
@@ -825,6 +943,7 @@
     key: b => pressKey(b.dataset.k),
     del: () => delKey(),
     ok: () => submit(),
+    replay: () => replayFly(),
     zcard: b => openZukanCard(+b.dataset.i),
     ztab: b => { zukanTab = b.dataset.course; renderZukan(); },
     close: () => closeModal(),

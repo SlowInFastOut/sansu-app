@@ -444,6 +444,52 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
   background: #ffc400;
 }
 
+/* 数字が とんでいく アニメーション */
+.fly-layer { position: fixed; inset: 0; z-index: 20; pointer-events: none; transition: opacity .4s; }
+.fly-layer.out { opacity: 0; }
+.fly-layer i {
+  position: absolute;
+  width: 8px; height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  opacity: .55;
+}
+.fly-num {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 1;
+  min-width: 1.35em;
+  padding: .08em .2em;
+  text-align: center;
+  border-radius: .4em;
+  border: .07em solid currentColor;
+  background: #fff;
+  font-weight: 900;
+  line-height: 1.1;
+  box-shadow: 0 .08em .25em rgba(43, 34, 64, .25);
+  will-change: transform;
+}
+.fly-wait { visibility: hidden; }
+.mode-guided .line.show { animation: none; }
+.fly-from, .fly-land, .slot.done.fly-from, .slot.done.fly-land { animation: popIn .4s; }
+.replay {
+  position: absolute;
+  top: 1.2vmin; right: 1.4vmin;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  gap: .3em;
+  min-height: 40px;
+  padding: .3em .8em;
+  border-radius: 999px;
+  background: #f0eaff;
+  color: var(--purple);
+  font-weight: 900;
+  font-size: clamp(14px, 2.1vmin, 20px);
+}
+.replay.show { display: inline-flex; }
+.replay svg { width: 1.2em; height: 1.2em; }
+
 /* ふきだし */
 .hint {
   grid-area: hint;
