@@ -546,7 +546,7 @@
       this.layer = document.createElement('div');
       this.layer.className = 'fly-layer';
       document.body.appendChild(this.layer);
-      if (hideNow && !this.reduced.matches) list.forEach(f => this.hide($(f.to)));
+      if (hideNow) list.forEach(f => this.hide($(f.to)));
       list.forEach((f, i) => this.wait(() => this.launch(f), delay + i * this.GAP));
       const end = delay + (list.length - 1) * this.GAP + this.DUR + this.KEEP;
       this.wait(() => this.layer.classList.add('out'), end);
@@ -557,7 +557,8 @@
 
     launch(f) {
       const src = $(f.from), dst = $(f.to), layer = this.layer;
-      const still = this.reduced.matches;
+      // 「視差効果を減らす」の 設定でも、数字の 動きは 学習に 必要なので 動かす（ふくらむ 動きだけ やめる）
+      const bulge = this.reduced.matches ? 0 : 0.25;
       const cs = getComputedStyle(dst);
       const size = parseFloat(cs.fontSize);
       const grow = parseFloat(getComputedStyle(src).fontSize) / size;
@@ -566,14 +567,16 @@
       num.className = 'fly-num';
       num.textContent = dst.textContent;
       num.style.cssText = `color:${color};font-size:${size}px`;
-      if (!still) { this.hide(dst); layer.appendChild(num); restartClass(src, 'fly-from'); }
+      this.hide(dst);
+      layer.appendChild(num);
+      restartClass(src, 'fly-from');
 
       const DOTS = 11;
       let shown = 0;
       const t0 = performance.now();
       const frame = now => {
         if (this.layer !== layer) return;
-        const t = still ? 1 : Math.min(1, Math.max(0, (now - t0) / this.DUR));
+        const t = Math.min(1, Math.max(0, (now - t0) / this.DUR));
         const k = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         const r = src.getBoundingClientRect();
         const x0 = r.left + r.width * (f.sx === undefined ? 0.5 : f.sx), y0 = r.top + r.height / 2;
@@ -590,11 +593,12 @@
           layer.appendChild(d);
         }
         const [x, y] = at(k);
-        num.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${(grow + (1 - grow) * k) * (1 + 0.25 * Math.sin(Math.PI * k))})`;
+        num.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${(grow + (1 - grow) * k) * (1 + bulge * Math.sin(Math.PI * k))})`;
         if (t < 1) { requestAnimationFrame(frame); return; }
         num.remove();
         dst.classList.remove('fly-wait');
-        if (!still) { restartClass(dst, 'fly-land'); Sound.land(); }
+        restartClass(dst, 'fly-land');
+        Sound.land();
       };
       requestAnimationFrame(frame);
     },
@@ -610,7 +614,8 @@
       $$('.fly-from, .fly-land').forEach(el => el.classList.remove('fly-from', 'fly-land'));
     }
   };
-  window.addEventListener('resize', () => Fly.stop());
+  // iPad の Safari は 遊んでいる 間にも resize を 出すので、止めずに 古い 点線だけ 消す（数字は 毎回 位置を はかり直す）
+  window.addEventListener('resize', () => $$('.fly-layer i').forEach(d => d.remove()));
 
   // いまの 手順で つかう 数字が どこから 来たか
   const FLIGHTS = {
