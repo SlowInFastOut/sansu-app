@@ -467,7 +467,6 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
   font-weight: 900;
   line-height: 1.1;
   box-shadow: 0 .08em .25em rgba(43, 34, 64, .25);
-  will-change: transform;
 }
 .fly-wait { visibility: hidden; }
 .mode-guided .line.show, .mode-oyako .line.show { animation: none; }
@@ -1024,3 +1023,7 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
   .holding.solo .hold.child { right: calc(50% - min(17vmin, 140px)); }
   .holding .hold-skip.show { left: 50%; right: auto; transform: translateX(-50%); }
 }
+
+/* 版の 番号（スタート画面の 左上） */
+.ver { position: absolute; top: 0; left: 4px; font-size: 14px; font-weight: 800; color: var(--ink-soft); background: rgba(255, 255, 255, .7); border-radius: 999px; padding: .15em .7em; }
+.ver:empty { display: none; }

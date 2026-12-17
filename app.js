@@ -593,7 +593,10 @@
           layer.appendChild(d);
         }
         const [x, y] = at(k);
-        num.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${(grow + (1 - grow) * k) * (1 + bulge * Math.sin(Math.PI * k))})`;
+        // 点線と 同じ left / top で 動かす（iPad で 数字だけ 出ない ことが あったため）
+        num.style.left = `${x}px`;
+        num.style.top = `${y}px`;
+        num.style.transform = `translate(-50%,-50%) scale(${(grow + (1 - grow) * k) * (1 + bulge * Math.sin(Math.PI * k))})`;
         if (t < 1) { requestAnimationFrame(frame); return; }
         num.remove();
         dst.classList.remove('fly-wait');
@@ -1092,6 +1095,24 @@
   document.addEventListener('touchstart', () => {}, { passive: true }); // iOS で :active を ゆうこうに
 
   /* ---------------------------------------------------------
+     新しい 版が 公開されていたら、スタート画面に いる ときだけ 読みこみ直す
+     --------------------------------------------------------- */
+  const verIn = text => +(/app\.js\?v=(\d+)/.exec(text) || [])[1] || 0;
+  const VERSION = verIn(($('script[src*="app.js"]') || {}).src || '');
+  async function checkUpdate() {
+    if (!VERSION || current !== 'start' || document.visibilityState !== 'visible') return;
+    try {
+      const res = await fetch(`./?check=${Date.now()}`, { cache: 'no-store' });
+      const latest = res.ok ? verIn(await res.text()) : 0;
+      if (latest <= VERSION || current !== 'start') return;
+      if (sessionStorage.getItem('tried') === String(latest)) return; // 何度も くり返さない
+      sessionStorage.setItem('tried', latest);
+      location.replace(`./?v=${latest}`);
+    } catch (e) { /* 電波が ない ときは そのまま 遊べる */ }
+  }
+  document.addEventListener('visibilitychange', checkUpdate);
+
+  /* ---------------------------------------------------------
      はじまり
      --------------------------------------------------------- */
   function init() {
@@ -1107,6 +1128,8 @@
     $('#decoL').innerHTML = renderMonster(monById('gaorex'));
     $('#decoR').innerHTML = renderMonster(monById('poyorin'));
     show('start');
+    $('#ver').textContent = VERSION ? `v${VERSION}` : '';
+    checkUpdate();
   }
   init();
 })();
