@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" type="image/png" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <div id="app">
@@ -94,10 +94,15 @@
             </div>
           </button>
         </div>
+        <button class="course wide oya pop" data-act="course" data-course="oyako">
+          <span class="cstep">5</span>
+          <span class="cname"><span class="cegg" id="ceggOya"></span>親子で さくらんぼ</span>
+          <span class="cdesc">1手ずつ 交代で、2人で とこう</span>
+        </button>
         <div class="start-bottom">
           <button class="btn-zukan pop" data-act="zukan">
             <svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z M20 4h-4a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4z" fill="currentColor"/></svg>
-            ずかん <span class="zc" id="zukanCount">0/40</span>
+            ずかん <span class="zc" id="zukanCount">0/50</span>
           </button>
           <div class="record" id="record"></div>
         </div>
@@ -107,6 +112,7 @@
       <section id="screen-quiz" class="screen">
         <div class="prob panel" id="prob">
           <div id="msg" class="msg"></div>
+          <div class="turn" id="turn"></div>
           <button class="replay" id="btnReplay" data-act="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>もう一度 見る</button>
           <div class="qcount">問題 <b id="qNo">1</b> / 10</div>
           <div class="formula" id="formula">
@@ -152,6 +158,9 @@
           <div class="rays"></div>
           <div class="egg-holder" id="hatchEgg"></div>
           <div class="hatch-mon" id="hatchMon"></div>
+          <button class="hold child" id="holdC"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><ellipse cx="52" cy="68" rx="25" ry="23"/><rect x="26" y="20" width="12" height="46" rx="6" transform="rotate(-12 32 44)"/><rect x="41" y="9" width="12" height="52" rx="6" transform="rotate(-3 47 35)"/><rect x="56" y="11" width="12" height="50" rx="6" transform="rotate(7 62 36)"/><rect x="70" y="22" width="11" height="44" rx="5.5" transform="rotate(17 76 44)"/><rect x="11" y="50" width="12" height="36" rx="6" transform="rotate(-48 17 68)"/></g></svg><span>子ども</span></button>
+          <button class="hold parent" id="holdP"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><ellipse cx="52" cy="68" rx="25" ry="23"/><rect x="26" y="20" width="12" height="46" rx="6" transform="rotate(-12 32 44)"/><rect x="41" y="9" width="12" height="52" rx="6" transform="rotate(-3 47 35)"/><rect x="56" y="11" width="12" height="50" rx="6" transform="rotate(7 62 36)"/><rect x="70" y="22" width="11" height="44" rx="5.5" transform="rotate(17 76 44)"/><rect x="11" y="50" width="12" height="36" rx="6" transform="rotate(-48 17 68)"/></g></svg><span>おうちの 人</span></button>
+          <button class="hold-skip btn pop b-white" id="holdSkip" data-act="holdskip">このまま かえす</button>
         </div>
         <div class="hatch-result panel" id="hatchResult">
           <div class="new-badge" id="newBadge">新しい なかま！</div>
@@ -170,7 +179,7 @@
       <section id="screen-zukan" class="screen">
         <div class="zhead">
           <h2>ずかん</h2>
-          <div class="zcount-all">集めた なかま <b id="zukanGot">0</b> / <span id="zukanAll">40</span></div>
+          <div class="zcount-all">集めた なかま <b id="zukanGot">0</b> / <span id="zukanAll">50</span></div>
         </div>
         <div class="ztabs" id="zukanTabs"></div>
         <div class="zgrid" id="zukanGrid"></div>
@@ -184,7 +193,7 @@
   <div id="flash"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
 
-  <script src="monsters.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="monsters.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

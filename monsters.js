@@ -1031,6 +1031,257 @@
           ${cheeks(62, 138, 102)}`
         };
       }
+    },
+    /* ----- 親子コースの なかま（おやと 子どもの 2ひき組） ----- */
+    {
+      id: 'kamokamo', name: 'カモカモ', color: '#b5763a',
+      desc: '池を 泳ぐ かもの 親子。どこへ 行くのも いつも いっしょ。',
+      egg: ['#fff6df', '#d9a05f'],
+      draw(p) {
+        const f = `url(#${p}b)`, k = `url(#${p}k)`;
+        return {
+          defs: rg(p + 'b', '#f0c893', '#b5763a') + rg(p + 'k', '#fff3a6', '#ffcf2e'),
+          body: `
+          <path d="M22 124 Q14 100 32 96 Q44 118 76 114 L112 110 Q142 116 138 146 Q130 178 80 178 Q32 176 22 124Z" fill="${f}" ${S}/>
+          <path d="M44 138 Q66 126 92 138 Q84 162 60 160 Q48 154 44 138Z" fill="#d99a58" ${S}/>
+          <circle cx="100" cy="78" r="38" fill="${f}" ${S}/>
+          <path d="M96 42 Q100 24 112 30 Q106 36 106 42" fill="${f}" ${S}/>
+          ${eye(84, 72, 10)}${eye(116, 72, 10)}
+          <ellipse cx="100" cy="92" rx="18" ry="9" fill="#ff9a3d" ${S}/>
+          <path d="M84 92 H116" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/>
+          ${cheeks(72, 128, 90)}
+          <ellipse cx="158" cy="168" rx="25" ry="17" fill="${k}" ${S}/>
+          <circle cx="160" cy="142" r="20" fill="${k}" ${S}/>
+          ${eye(152, 138, 5.5)}${eye(168, 138, 5.5)}
+          <ellipse cx="160" cy="149" rx="8" ry="4.5" fill="#ff9a3d" stroke="${OL}" stroke-width="2.5"/>`
+        };
+      }
+    },
+    {
+      id: 'koarin', name: 'コアリン', color: '#7f8ba6',
+      desc: '森で くらす コアラの 親子。だっこして もらうと すぐに ねむく なるよ。',
+      egg: ['#f3f5fb', '#9fabc6'],
+      draw(p) {
+        const f = `url(#${p}b)`, k = `url(#${p}k)`;
+        return {
+          defs: rg(p + 'b', '#dfe5f2', '#8d99b5') + rg(p + 'k', '#f4f6fc', '#b3bdd4'),
+          body: `
+          <ellipse cx="76" cy="182" rx="18" ry="9" fill="${f}" ${S}/><ellipse cx="124" cy="182" rx="18" ry="9" fill="${f}" ${S}/>
+          <ellipse cx="100" cy="146" rx="48" ry="40" fill="${f}" ${S}/>
+          <circle cx="46" cy="56" r="26" fill="${f}" ${S}/><circle cx="154" cy="56" r="26" fill="${f}" ${S}/>
+          <circle cx="46" cy="58" r="14" fill="#ffc2d4"/><circle cx="154" cy="58" r="14" fill="#ffc2d4"/>
+          <ellipse cx="100" cy="76" rx="54" ry="44" fill="${f}" ${S}/>
+          ${eye(74, 70, 10)}${eye(126, 70, 10)}
+          <ellipse cx="100" cy="82" rx="11" ry="15" fill="${OL}"/><ellipse cx="97" cy="76" rx="3" ry="4" fill="#fff" opacity=".6"/>
+          ${smile(100, 101, 16)}${cheeks(60, 140, 90)}
+          <ellipse cx="100" cy="172" rx="20" ry="14" fill="${k}" ${S}/>
+          <circle cx="78" cy="136" r="10" fill="${k}" ${S}/><circle cx="122" cy="136" r="10" fill="${k}" ${S}/>
+          <ellipse cx="100" cy="148" rx="25" ry="20" fill="${k}" ${S}/>
+          ${eye(89, 146, 5.5)}${eye(111, 146, 5.5)}
+          <ellipse cx="100" cy="152" rx="4.5" ry="6" fill="${OL}"/>
+          <path d="M56 146 Q58 172 82 170" fill="none" stroke="${OL}" stroke-width="15" stroke-linecap="round"/><path d="M56 146 Q58 172 82 170" fill="none" stroke="#a9b4cc" stroke-width="8.5" stroke-linecap="round"/>
+          <path d="M144 146 Q142 172 118 170" fill="none" stroke="${OL}" stroke-width="15" stroke-linecap="round"/><path d="M144 146 Q142 172 118 170" fill="none" stroke="#a9b4cc" stroke-width="8.5" stroke-linecap="round"/>`
+        };
+      }
+    },
+    {
+      id: 'shirokumaru', name: 'シロクマル', color: '#4b9fc9',
+      desc: '雪の 国の くまの 親子。頭の 上は 子ぐまの お気に入りの 場所だよ。',
+      egg: ['#ffffff', '#a9dcf2'],
+      draw(p) {
+        const f = `url(#${p}b)`;
+        return {
+          defs: rg(p + 'b', '#ffffff', '#c3e1f0'),
+          body: `
+          <ellipse cx="72" cy="182" rx="20" ry="9" fill="${f}" ${S}/><ellipse cx="128" cy="182" rx="20" ry="9" fill="${f}" ${S}/>
+          <ellipse cx="100" cy="158" rx="52" ry="30" fill="${f}" ${S}/>
+          <circle cx="58" cy="78" r="13" fill="${f}" ${S}/><circle cx="142" cy="78" r="13" fill="${f}" ${S}/>
+          <ellipse cx="100" cy="112" rx="54" ry="40" fill="${f}" ${S}/>
+          ${eye(76, 106, 10)}${eye(124, 106, 10)}
+          <ellipse cx="100" cy="122" rx="19" ry="14" fill="#fff" ${S}/><ellipse cx="100" cy="115" rx="7" ry="5" fill="${OL}"/>
+          ${smile(100, 124, 12)}${cheeks(62, 138, 124)}
+          <path d="M62 146 Q100 162 138 146 L140 156 Q100 174 60 156Z" fill="#ff6f7d" ${S}/>
+          <circle cx="80" cy="26" r="8" fill="${f}" ${S}/><circle cx="120" cy="26" r="8" fill="${f}" ${S}/>
+          <ellipse cx="100" cy="46" rx="29" ry="24" fill="${f}" ${S}/>
+          <ellipse cx="78" cy="72" rx="10" ry="7" fill="${f}" ${S}/><ellipse cx="122" cy="72" rx="10" ry="7" fill="${f}" ${S}/>
+          ${eye(88, 43, 6)}${eye(112, 43, 6)}
+          <ellipse cx="100" cy="51" rx="4.5" ry="3.2" fill="${OL}"/>${smile(100, 55, 9)}`
+        };
+      }
+    },
+    {
+      id: 'zoupao', name: 'ゾウパオ', color: '#5a86d8',
+      desc: '長い 鼻で 手を つなぐ ぞうの 親子。水あそびが 大すき。',
+      egg: ['#e9f1ff', '#86aef0'],
+      draw(p) {
+        const f = `url(#${p}b)`, k = `url(#${p}k)`;
+        return {
+          defs: rg(p + 'b', '#cfe0ff', '#6f97e2') + rg(p + 'k', '#ffe3ee', '#f59cc0'),
+          body: `
+          <path d="M44 150 V184 H68 V160 M92 160 V184 H116 V150" fill="${f}" ${S}/>
+          <ellipse cx="80" cy="144" rx="46" ry="32" fill="${f}" ${S}/>
+          <ellipse cx="32" cy="84" rx="25" ry="34" fill="${f}" ${S}/><ellipse cx="128" cy="84" rx="25" ry="34" fill="${f}" ${S}/>
+          <ellipse cx="32" cy="86" rx="13" ry="21" fill="#ffd0e0"/><ellipse cx="128" cy="86" rx="13" ry="21" fill="#ffd0e0"/>
+          <ellipse cx="80" cy="82" rx="46" ry="42" fill="${f}" ${S}/>
+          ${eye(62, 74, 10)}${eye(98, 74, 10)}${cheeks(50, 110, 92)}
+          <path d="M80 94 Q84 136 112 132 Q126 130 130 142" fill="none" stroke="${OL}" stroke-width="22" stroke-linecap="round"/>
+          <path d="M80 94 Q84 136 112 132 Q126 130 130 142" fill="none" stroke="#9dbcf2" stroke-width="15" stroke-linecap="round"/>
+          <path d="M142 168 V186 H156 V174 M164 174 V186 H178 V168" fill="${k}" ${S}/>
+          <ellipse cx="160" cy="166" rx="23" ry="14" fill="${k}" ${S}/>
+          <ellipse cx="140" cy="142" rx="10" ry="14" fill="${k}" ${S}/><ellipse cx="184" cy="142" rx="10" ry="14" fill="${k}" ${S}/>
+          <circle cx="162" cy="142" r="21" fill="${k}" ${S}/>
+          ${eye(153, 138, 5.5)}${eye(171, 138, 5.5)}
+          <path d="M162 148 Q162 162 152 162" fill="none" stroke="${OL}" stroke-width="11" stroke-linecap="round"/><path d="M162 148 Q162 162 152 162" fill="none" stroke="#f9b5cf" stroke-width="5.5" stroke-linecap="round"/>`
+        };
+      }
+    },
+    {
+      id: 'maiamama', name: 'マイアママ', color: '#c9783a',
+      desc: '子そだてが とくいな きょうりゅう。赤ちゃんに 毎日 歌を 歌って あげるよ。',
+      egg: ['#fff4d8', '#e8a35c'],
+      draw(p) {
+        const f = `url(#${p}b)`, k = `url(#${p}k)`;
+        return {
+          defs: rg(p + 'b', '#ffd9a8', '#d98645') + rg(p + 'k', '#e6ffb8', '#93cf4a'),
+          body: `
+          <path d="M60 146 Q24 158 8 124 Q36 134 62 118Z" fill="${f}" ${S}/>
+          <ellipse cx="100" cy="134" rx="50" ry="42" fill="${f}" ${S}/>
+          <ellipse cx="102" cy="140" rx="30" ry="30" fill="#fff0d2"/>
+          <path d="M80 34 Q100 14 124 32 L118 50 H86Z" fill="#ff8f6b" ${S}/>
+          <ellipse cx="102" cy="72" rx="46" ry="38" fill="${f}" ${S}/>
+          <ellipse cx="102" cy="90" rx="30" ry="16" fill="#ffe2b8" ${S}/>
+          <circle cx="94" cy="84" r="2.5" fill="${OL}"/><circle cx="110" cy="84" r="2.5" fill="${OL}"/>
+          ${smile(102, 92, 22)}${eye(82, 62, 10)}${eye(122, 62, 10)}${cheeks(64, 140, 80)}
+          <circle cx="74" cy="154" r="19" fill="${k}" ${S}/><circle cx="128" cy="154" r="19" fill="${k}" ${S}/>
+          ${eye(67, 150, 5.5)}${eye(82, 150, 5.5)}${smile(74, 160, 8)}
+          ${eye(121, 150, 5.5)}${eye(136, 150, 5.5)}${smile(128, 160, 8)}
+          <path d="M34 166 Q100 182 168 166 Q164 190 136 191 H66 Q38 190 34 166Z" fill="#b5803f" ${S}/>
+          <path d="M50 178 Q76 188 98 180 M104 186 Q130 188 152 176" fill="none" stroke="#7d5424" stroke-width="3" stroke-linecap="round"/>`
+        };
+      }
+    },
+    {
+      id: 'tsukihoshi', name: 'ツキホシ', color: '#e0a400',
+      desc: '夜空で ならんで 光る 月と 星の 親子。みんなに いい ゆめを とどけるよ。',
+      egg: ['#fffbe0', '#8f8cf0'],
+      draw(p) {
+        const pts = Array.from({ length: 10 }, (_, i) => {
+          const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 19 : 34;
+          return `${(140 + Math.cos(a) * r).toFixed(1)} ${(92 + Math.sin(a) * r).toFixed(1)}`;
+        }).join(' L');
+        return {
+          defs: rg(p + 'b', '#fffbd0', '#ffc93a') + rg(p + 'k', '#e6fbff', '#78cdf5'),
+          body: `
+          <path d="M122 18 A82 82 0 1 0 178 140 A66 66 0 0 1 122 18Z" fill="url(#${p}b)" ${S}/>
+          <circle cx="60" cy="60" r="6" fill="#f0b400" opacity=".4"/><circle cx="110" cy="166" r="7" fill="#f0b400" opacity=".4"/><circle cx="42" cy="136" r="5" fill="#f0b400" opacity=".4"/>
+          ${eye(48, 98, 10)}${eye(80, 102, 10)}${mouth(62, 120, 18, 8)}${cheeks(34, 88, 120)}
+          <path d="M${pts}Z" fill="url(#${p}k)" ${S}/>
+          ${eye(132, 90, 5.5)}${eye(149, 90, 5.5)}${smile(140, 100, 9)}
+          ${spark(176, 44, 9, '#ffd23f')}${spark(24, 34, 8, '#ffd23f')}${spark(186, 96, 6, '#ffd23f')}`
+        };
+      }
+    },
+    {
+      id: 'fukurotto', name: 'フクロット', color: '#8a5fc0',
+      desc: '夜の 森を 見守る ふくろうの 親子。羽の 中は とっても あったかいよ。',
+      egg: ['#f6eeff', '#b48ae0'],
+      draw(p) {
+        const f = `url(#${p}b)`, k = `url(#${p}k)`;
+        const wing = `<path d="M48 92 Q18 120 36 168 Q58 164 66 134Z" fill="#8455b8" ${S}/>`;
+        return {
+          defs: rg(p + 'b', '#dcc2f7', '#8f62c6') + rg(p + 'k', '#fff6e6', '#f2cfa0'),
+          body: `
+          <path d="M54 62 L46 22 L84 42Z M146 62 L154 22 L116 42Z" fill="${f}" ${S}/>
+          <ellipse cx="100" cy="112" rx="58" ry="74" fill="${f}" ${S}/>
+          <ellipse cx="100" cy="140" rx="38" ry="42" fill="#f3e6ff"/>
+          <circle cx="78" cy="78" r="23" fill="#fff6e0" ${S}/><circle cx="122" cy="78" r="23" fill="#fff6e0" ${S}/>
+          ${eye(80, 78, 12)}${eye(120, 78, 12)}
+          <path d="M91 90 H109 L100 106Z" fill="#ffab2e" ${S}/>
+          ${wing}${mirror(wing)}
+          <ellipse cx="100" cy="158" rx="29" ry="29" fill="${k}" ${S}/>
+          <path d="M78 140 L74 124 L90 132Z M122 140 L126 124 L110 132Z" fill="${k}" ${S}/>
+          ${eye(89, 152, 7)}${eye(111, 152, 7)}
+          <path d="M95 160 H105 L100 168Z" fill="#ffab2e" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M86 187 v4 M94 188 v4 M106 188 v4 M114 187 v4" stroke="#ffab2e" stroke-width="5" stroke-linecap="round"/>`
+        };
+      }
+    },
+    {
+      id: 'dendenro', name: 'デンデンロ', color: '#d8609a',
+      desc: 'のんびり 歩く かたつむりの 親子。雨の 日の さんぽが 楽しみ。',
+      egg: ['#ffeaf4', '#8fd6b0'],
+      draw(p) {
+        const f = `url(#${p}b)`, s = `url(#${p}s)`, k = `url(#${p}k)`;
+        return {
+          defs: rg(p + 'b', '#e9ffd9', '#9ed678') + rg(p + 's', '#ffd0e4', '#e8629f') + rg(p + 'k', '#d4f1ff', '#58b6ee'),
+          body: `
+          <path d="M144 82 Q136 58 130 50 M166 82 Q172 60 180 54" fill="none" stroke="${OL}" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="130" cy="48" r="7" fill="${f}" ${S}/><circle cx="180" cy="52" r="7" fill="${f}" ${S}/>
+          <path d="M12 184 Q30 160 70 162 H120 Q130 150 126 118 Q124 78 156 78 Q190 80 186 124 Q184 186 140 187 H20 Q10 188 12 184Z" fill="${f}" ${S}/>
+          <circle cx="78" cy="122" r="50" fill="${s}" ${S}/>
+          <path d="M78 122 Q88 112 94 124 Q96 142 76 142 Q54 138 58 116 Q66 94 92 98 Q114 108 110 132" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+          ${eye(144, 110, 9)}${eye(170, 110, 9)}${smile(157, 128, 16)}${cheeks(134, 180, 126)}
+          <path d="M98 38 Q96 28 92 24 M110 38 Q114 28 118 26" fill="none" stroke="${OL}" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M42 74 Q50 64 66 66 H86 Q88 36 104 36 Q122 38 118 58 Q114 78 94 78 H48 Q40 78 42 74Z" fill="${f}" ${S}/>
+          <circle cx="68" cy="50" r="21" fill="${k}" ${S}/>
+          <path d="M68 50 Q74 46 75 53 Q73 60 64 57 Q56 48 66 40" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+          ${eye(98, 51, 5)}${eye(112, 51, 5)}${smile(105, 60, 8)}`
+        };
+      }
+    },
+    {
+      id: 'kirinko', name: 'キリンコ', color: '#e09a1a',
+      desc: '長い 首で 遠くを 見わたす きりんの 親子。高い 所の 葉っぱを 分けっこするよ。',
+      egg: ['#fff9dc', '#f2b544'],
+      draw(p) {
+        const f = `url(#${p}b)`;
+        return {
+          defs: rg(p + 'b', '#fff0a8', '#f7b733'),
+          body: `
+          <path d="M34 150 V187 H52 V160 M78 160 V187 H96 V150" fill="${f}" ${S}/>
+          <path d="M26 136 Q12 148 16 164" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="166" r="5" fill="#a8622a"/>
+          <path d="M24 146 Q24 122 56 122 Q62 96 62 62 H98 Q102 104 106 142 Q104 170 64 170 Q24 170 24 146Z" fill="${f}" ${S}/>
+          <g fill="#c97a2c" opacity=".85"><ellipse cx="46" cy="142" rx="10" ry="8"/><ellipse cx="76" cy="152" rx="9" ry="7"/><ellipse cx="76" cy="118" rx="8" ry="10"/><ellipse cx="92" cy="130" rx="6" ry="8"/><ellipse cx="88" cy="98" rx="6" ry="7"/></g>
+          <path d="M68 28 V12 M94 28 V12" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><circle cx="68" cy="11" r="6" fill="#c97a2c" ${S}/><circle cx="94" cy="11" r="6" fill="#c97a2c" ${S}/>
+          <ellipse cx="38" cy="40" rx="14" ry="8" fill="${f}" ${S} transform="rotate(20 38 40)"/><ellipse cx="124" cy="40" rx="14" ry="8" fill="${f}" ${S} transform="rotate(-20 124 40)"/>
+          <ellipse cx="81" cy="54" rx="38" ry="32" fill="${f}" ${S}/>
+          <ellipse cx="81" cy="70" rx="25" ry="14" fill="#fff6d8" ${S}/>${smile(81, 70, 16)}
+          ${eye(66, 46, 9)}${eye(96, 46, 9)}
+          <path d="M126 164 V187 H138 V172 M158 172 V187 H170 V164" fill="${f}" ${S}/>
+          <path d="M118 162 Q118 148 136 148 V116 H162 V146 Q176 150 174 164 Q170 178 146 178 Q120 178 118 162Z" fill="${f}" ${S}/>
+          <g fill="#c97a2c" opacity=".85"><ellipse cx="134" cy="162" rx="6" ry="5"/><ellipse cx="156" cy="160" rx="6" ry="5"/><ellipse cx="148" cy="142" rx="4" ry="5"/></g>
+          <path d="M140 92 V82 M158 92 V82" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="81" r="4" fill="#c97a2c" ${S}/><circle cx="158" cy="81" r="4" fill="#c97a2c" ${S}/>
+          <ellipse cx="149" cy="110" rx="25" ry="21" fill="${f}" ${S}/>
+          <ellipse cx="149" cy="120" rx="15" ry="9" fill="#fff6d8" stroke="${OL}" stroke-width="2.5"/>${smile(149, 119, 9)}
+          ${eye(140, 106, 6)}${eye(158, 106, 6)}`
+        };
+      }
+    },
+    {
+      id: 'mamoridora', name: 'マモリドラ', color: '#16a58c',
+      desc: '大きな つばさで 子どもを 守る ドラゴンの 親子。2人の 力が 合わさると むてき！',
+      egg: ['#e2fff6', '#ffcf4d'],
+      draw(p) {
+        const f = `url(#${p}b)`, k = `url(#${p}k)`;
+        const wing = `<path d="M62 120 Q30 96 6 62 Q4 108 14 148 Q26 134 34 146 Q44 134 58 148Z" fill="#ffd76a" ${S}/><path d="M60 122 Q34 108 10 70 M58 130 Q38 128 18 138" fill="none" stroke="#e0a020" stroke-width="3" stroke-linecap="round"/>`;
+        return {
+          defs: rg(p + 'b', '#b4f7e2', '#23b598') + rg(p + 'k', '#ffe0c8', '#ff8f5a'),
+          body: `
+          ${wing}${mirror(wing)}
+          <ellipse cx="70" cy="180" rx="19" ry="10" fill="${f}" ${S}/><ellipse cx="130" cy="180" rx="19" ry="10" fill="${f}" ${S}/>
+          <ellipse cx="100" cy="138" rx="48" ry="46" fill="${f}" ${S}/>
+          <path d="M66 46 Q54 30 60 12 Q78 24 84 40Z M134 46 Q146 30 140 12 Q122 24 116 40Z" fill="#ffd76a" ${S}/>
+          <ellipse cx="100" cy="74" rx="50" ry="38" fill="${f}" ${S}/>
+          ${eye(78, 68, 11)}${eye(122, 68, 11)}
+          <circle cx="95" cy="82" r="2.5" fill="${OL}"/><circle cx="105" cy="82" r="2.5" fill="${OL}"/>
+          ${mouth(100, 90, 24, 9)}${cheeks(60, 140, 84)}
+          <path d="M86 124 L82 112 L94 120Z M114 124 L118 112 L106 120Z" fill="#ffd76a" ${S}/>
+          <circle cx="100" cy="140" r="23" fill="${k}" ${S}/>
+          ${eye(91, 137, 6)}${eye(109, 137, 6)}${smile(100, 148, 9)}
+          <path d="M72 150 L82 160 L91 151 L100 161 L109 151 L118 160 L128 150 Q132 188 100 189 Q68 188 72 150Z" fill="#fffdf2" ${S}/>
+          <circle cx="88" cy="174" r="5" fill="#ffb84d"/><circle cx="110" cy="170" r="4" fill="#ffb84d"/><circle cx="102" cy="181" r="3.5" fill="#ffb84d"/>`
+        };
+      }
     }
   ];
 
@@ -1039,7 +1290,8 @@
     hosu:   ['poyorin', 'mokumon', 'kirahoshi', 'yukidaman', 'happaru', 'piyokon', 'mofuran', 'hanarin', 'mimitto', 'nekoron'],
     from10: ['pterappi', 'stegon', 'burakey', 'spinon', 'umiryu', 'kujiran', 'takorin', 'pengira', 'kamegon', 'shizukun'],
     guided: ['trikeran', 'pakikero', 'ankiron', 'kinokoro', 'obaketto', 'togebon', 'kabuton', 'dongurin', 'kaerun', 'iwagoro'],
-    self:   ['gaorex', 'dorakoron', 'hinotamaru', 'kaminarin', 'nijidora', 'kazandon', 'taiyon', 'rapton', 'mekazauru', 'tirakingu']
+    self:   ['gaorex', 'dorakoron', 'hinotamaru', 'kaminarin', 'nijidora', 'kazandon', 'taiyon', 'rapton', 'mekazauru', 'tirakingu'],
+    oyako:  ['kamokamo', 'koarin', 'shirokumaru', 'zoupao', 'maiamama', 'tsukihoshi', 'fukurotto', 'dendenro', 'kirinko', 'mamoridora']
   };
   const byId = Object.fromEntries(MONSTERS.map(m => [m.id, m]));
   const ORDERED = [];

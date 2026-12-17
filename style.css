@@ -470,7 +470,7 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
   will-change: transform;
 }
 .fly-wait { visibility: hidden; }
-.mode-guided .line.show { animation: none; }
+.mode-guided .line.show, .mode-oyako .line.show { animation: none; }
 .fly-from, .fly-land, .slot.done.fly-from, .slot.done.fly-land { animation: popIn .4s; }
 .replay {
   position: absolute;
@@ -935,9 +935,9 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
 .hint .dots i { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1; max-width: .9em; box-sizing: border-box; }
 .hint .dots i:nth-child(6) { margin-left: .3em; }
 
-/* ===== コースごとの なかま（40たい） ===== */
+/* ===== コースごとの なかま（50たい） ===== */
 .course .cgot {
-  position: absolute; top: -.7em; right: .5em;
+  position: absolute; top: -1.25em; right: .5em;
   background: #fff; color: var(--ink);
   border: 3px solid currentColor; border-radius: 999px;
   padding: .05em .55em; font-size: .85em; font-weight: 900;
@@ -965,4 +965,59 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; margin-top: 1.4vm
 .zgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
 @media (orientation: portrait) {
   .zgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ===== 親子コース ===== */
+:root { --child: #f07a1a; --parent: #0f93a8; }
+.ztab.on.t-oyako { background: linear-gradient(#4fd0dd, #14a0b5); --sh: #0c7384; }
+.course.oya { background: linear-gradient(#4fd0dd, #14a0b5); --sh: #0c7384; z-index: 1; }
+.course.wide { width: auto; flex-direction: row; gap: 1em; padding: .7em 1.6em; }
+.course.wide .cdesc { font-size: .9em; }
+.course.wide .cgot { right: 1em; }
+
+/* だれの 番か */
+.turn { display: none; }
+[data-turn] .turn {
+  position: absolute; top: 1.2vmin; left: 1.4vmin; z-index: 4;
+  display: inline-flex; align-items: center; min-height: 40px;
+  padding: .3em .8em; border-radius: 999px;
+  background: var(--who); color: #fff;
+  font-weight: 900; font-size: clamp(14px, 2.1vmin, 20px); white-space: nowrap;
+}
+[data-turn] .turn.bump { animation: popIn .45s; }
+[data-turn="child"] { --who: var(--child); }
+[data-turn="parent"] { --who: var(--parent); }
+[data-turn] .prob, [data-turn] .pad { outline: 5px solid var(--who); outline-offset: -5px; }
+.cue { display: block; margin-top: .35em; padding-top: .35em; border-top: 2px dashed #ffe08a; font-size: .8em; line-height: 1.45; color: var(--parent); }
+.cue i { font-style: normal; background: var(--parent); color: #fff; border-radius: 999px; padding: .05em .6em; margin-right: .4em; font-size: .85em; white-space: nowrap; }
+
+/* 2人で おさえる */
+.hold, .hold-skip { display: none; }
+.holding .hold {
+  position: absolute; top: 50%; z-index: 3;
+  width: min(25vmin, 230px); height: min(25vmin, 230px);
+  margin-top: calc(min(25vmin, 230px) / -2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 50%; background: #fff; color: var(--who);
+  border: 6px solid var(--who);
+  box-shadow: 0 8px 0 rgba(43, 34, 64, .2);
+  font-weight: 900; font-size: clamp(15px, 2.5vmin, 24px); white-space: nowrap;
+  touch-action: none;
+  transition: transform .12s, background .12s;
+}
+.hold svg { width: 58%; height: 58%; pointer-events: none; }
+.hold span { pointer-events: none; }
+.hold.child { --who: var(--child); left: 6%; }
+.hold.parent { --who: var(--parent); right: 6%; }
+.holding .hold.on { background: var(--who); color: #fff; transform: scale(.93); }
+.holding .hold-skip.show { display: block; position: absolute; bottom: 0; right: 0; z-index: 3; font-size: clamp(14px, 2vmin, 20px); }
+#screen-hatch.holding.held .hold, #screen-hatch.holding.held .hold-skip { display: none; }
+#screen-hatch.holding { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "text" "stage"; }
+#screen-hatch.holding .hatch-result { display: none; }
+.hatch-stage.charging .egg-body { animation: wiggle .5s ease-in-out infinite; }
+@media (orientation: portrait) {
+  .course.wide { font-size: clamp(14px, 3vw, 24px); }
+  #screen-hatch.holding .egg-holder { bottom: 34%; }
+  .holding .hold { top: auto; bottom: 8%; margin: 0; width: min(34vmin, 280px); height: min(34vmin, 280px); }
+  .holding .hold-skip.show { left: 50%; right: auto; transform: translateX(-50%); }
 }

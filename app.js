@@ -356,6 +356,7 @@
   function show(name) {
     clearTimers();
     Fly.stop();
+    Hold.done = null;
     current = name;
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
     $('#btnBack').classList.toggle('hide', name === 'start');
@@ -401,13 +402,15 @@
     hosu: '合わせて 10',
     from10: '10から 引く',
     guided: 'さくらんぼ 練習',
-    self: 'さくらんぼ チャレンジ'
+    self: 'さくらんぼ チャレンジ',
+    oyako: '親子で さくらんぼ'
   };
   const SPEED_COURSES = ['hosu', 'from10']; // すばやく こたえる れんしゅう
   const FAST_MS = 7000; // この じかん いないに こたえたら 「はやい！」
   const SLOT_IDS = ['sCl', 'sCr', 'sS1', 'sS2', 'sFin'];
   let game = null;
   const isSpeed = () => SPEED_COURSES.includes(game.course);
+  const isGuide = () => game.course === 'guided' || game.course === 'oyako'; // ヒントを 見ながら すすむ コース
 
   // 10この まる（●=のこる、○=たりない、×=とった）
   const dots = (n, kind) =>
@@ -453,7 +456,7 @@
       }];
     }
     // さくらんぼ：「わける → 10から ひく → たす」
-    const guided = course === 'guided';
+    const guided = course === 'guided' || course === 'oyako';
     const steps = [];
     if (!guided) {
       steps.push({
@@ -467,24 +470,27 @@
       slot: 'sCr', val: p.ones, focus: ['#qa'],
       base: guided ? `${p.a}を 10と いくつに 分けよう` : '右の さくらんぼは いくつ？',
       m1: `10と いくつで ${p.a}に なるかな？`,
-      reveal: `${p.a}は 10と ${p.ones} だよ`
+      reveal: `${p.a}は 10と ${p.ones} だよ`,
+      cue: `${p.a}は 10と いくつかな？`
     });
     steps.push({
       slot: 'sS1', val: p.ten, line: 'line1', focus: ['#l1ten', '#l1b'],
       base: guided ? `10から ${p.b}を 引こう` : '10から 引こう',
       m1: `10は ${p.b}と いくつ かな？`,
-      reveal: `10 − ${p.b} = ${p.ten} だよ`
+      reveal: `10 − ${p.b} = ${p.ten} だよ`,
+      cue: `10から ${p.b}を 取ると、いくつ のこる？`
     });
     steps.push({
       slot: 'sS2', val: p.ans, line: 'line2', focus: ['#l2a', '#l2b'],
       base: guided ? `${p.ten}と のこりの ${p.ones}を 足そう` : 'のこりを 足そう',
       m1: `${p.ten} + ${p.ones} は？ 指で 数えても いいよ`,
-      reveal: `${p.ten} + ${p.ones} = ${p.ans} だよ`
+      reveal: `${p.ten} + ${p.ones} = ${p.ans} だよ`,
+      cue: `${p.ten}と ${p.ones}を 合わせると いくつ？`
     });
     return steps;
   }
 
-  const COURSES = ['hosu', 'from10', 'guided', 'self'];
+  const COURSES = ['hosu', 'from10', 'guided', 'self', 'oyako'];
   const courseMonsters = c => MONSTERS.filter(m => m.course === c);
   const courseGot = c => courseMonsters(c).filter(m => data.collection[m.id]).length;
   const monById = id => MONSTERS.find(m => m.id === id);
@@ -607,12 +613,12 @@
     sS1: [{ from: '#sCl', to: '#l1ten', bow: -0.25 }, { from: '#qb', to: '#l1b', bow: 0.2 }],
     sS2: [{ from: '#sS1', to: '#l2a', bow: 0.1 }, { from: '#sCr', to: '#l2b', bow: 0.3 }]
   };
-  const isCherry = () => game.course === 'guided' || game.course === 'self';
+  const isCherry = () => isGuide() || game.course === 'self';
   const flights = () => (isCherry() && FLIGHTS[curStep().slot]) || [];
 
   // 「練習」は いつでも、「チャレンジ」は まちがえた あとだけ 見られる
   function updateReplay() {
-    const on = !game.locked && flights().length > 0 && (game.course === 'guided' || game.stepMiss > 0);
+    const on = !game.locked && flights().length > 0 && (isGuide() || game.stepMiss > 0);
     $('#btnReplay').classList.toggle('show', on);
   }
   function replayFly() {
@@ -636,7 +642,7 @@
     });
     $$('.line').forEach(l => l.classList.remove('show'));
     $('#prob').className = `prob panel mode-${game.course}`;
-    if (game.course === 'guided' || game.course === 'hosu') {
+    if (isGuide() || game.course === 'hosu') {
       const cl = $('#sCl');
       cl.textContent = game.course === 'hosu' ? p.b : '10';
       cl.classList.add('done', 'given');
@@ -646,8 +652,29 @@
     activateStep();
   }
 
+  /* 親子コース：1手ずつ 交代。3手なので、次の 問題では 役が 入れかわる */
+  const TURN_NAME = { child: '子ども', parent: 'おうちの 人' };
+  const turnOf = (idx, step) => ((idx + step) % 2 === 0 ? 'child' : 'parent');
+  function updateTurn() {
+    const scr = $('#screen-quiz');
+    if (game.course !== 'oyako') { delete scr.dataset.turn; return; }
+    const who = turnOf(game.idx, game.step);
+    scr.dataset.turn = who;
+    $('#turn').textContent = `${TURN_NAME[who]}の 番`;
+    restartClass($('#turn'), 'bump');
+    if (game.idx === 0 && game.step === 0) showMsg('子どもから スタート！', 'good');
+  }
+  // おうちの 人への 声かけの れい
+  function cueHTML(s, lv) {
+    if (game.course !== 'oyako') return '';
+    const who = turnOf(game.idx, game.step);
+    if (who === 'parent') return lv ? '' : `<span class="cue"><i>声かけ</i>「${s.cue}」</span>`;
+    return lv ? '<span class="cue"><i>おうちの 人へ</i>答えは 言わずに、いっしょに 数えて みよう</span>' : '';
+  }
+
   function activateStep() {
     const s = curStep();
+    updateTurn();
     game.input = '';
     game.stepMiss = 0;
     game.locked = false;
@@ -657,7 +684,7 @@
     updateHint();
     updateReplay();
     // はじめの 1問は 画面が 出てくるのを まってから
-    if (game.course === 'guided') Fly.play(flights(), { delay: s.line ? 150 : 550, hideNow: true });
+    if (isGuide()) Fly.play(flights(), { delay: s.line ? 150 : 550, hideNow: true });
     game.stepT0 = performance.now();
   }
 
@@ -673,11 +700,11 @@
     const lv = game.stepMiss;
     const text = lv >= 3 ? s.reveal : lv >= 1 ? s.m1 : s.base;
     const el = $('#hint');
-    el.innerHTML = text.replace(/(\d+)/g, '<b>$1</b>').replace('{dots}', '<br>' + (s.dots || ''));
+    el.innerHTML = text.replace(/(\d+)/g, '<b>$1</b>').replace('{dots}', '<br>' + (s.dots || '')) + cueHTML(s, lv);
     el.classList.toggle('reveal', lv >= 3);
     restartClass(el, 'bump');
     $$('#prob .focus').forEach(f => f.classList.remove('focus'));
-    if (game.course === 'guided' || lv >= 1) s.focus.forEach(sel => $(sel).classList.add('focus'));
+    if (isGuide() || lv >= 1) s.focus.forEach(sel => $(sel).classList.add('focus'));
   }
 
   function updateGauge() {
@@ -740,11 +767,11 @@
 
     game.locked = true;
     Sound.step();
-    showMsg(pick(STEP_PRAISE), 'good');
+    showMsg(game.course === 'oyako' ? `次は ${TURN_NAME[turnOf(game.idx, game.step)]}！` : pick(STEP_PRAISE), 'good');
     const [x, y] = centerOf(el);
     FX.burst(x, y, 14, 0.6);
     // 正かいした あとに、分けた 数字を さくらんぼへ とばす
-    const split = game.course === 'guided' && s.slot === 'sCr';
+    const split = isGuide() && s.slot === 'sCr';
     if (split) Fly.play([{ from: '#qa', to: '#sCr', sx: 0.75, bow: 0.2 }], { hideNow: true });
     later(activateStep, split ? 1100 : 550);
   }
@@ -819,7 +846,7 @@
     save();
 
     const scr = $('#screen-hatch');
-    scr.classList.remove('opened', 'done');
+    scr.classList.remove('opened', 'done', 'holding', 'held');
     $('#hatchEgg').innerHTML = eggSVG('he', m.egg);
     const egg = $('#hatchEgg .egg-svg');
     egg.classList.remove('idle');
@@ -841,16 +868,22 @@
     $('#newBadge').classList.toggle('show', isNew);
 
     show('hatch');
+    if (game.course === 'oyako') Hold.start(() => openEgg(egg)); else openEgg(egg);
+  }
+
+  function openEgg(egg) {
+    const scr = $('#screen-hatch');
     egg.classList.add('shake-hard');
     Sound.rumble();
 
     later(() => {
+      scr.classList.remove('holding', 'held');
       $('#flash').classList.remove('go'); void $('#flash').offsetWidth; $('#flash').classList.add('go');
       egg.classList.remove('shake-hard');
       egg.classList.add('open');
       scr.classList.add('opened');
       Sound.hatch();
-      $('#hatchText').textContent = 'やったー！ 生まれたよ！';
+      $('#hatchText').textContent = game.course === 'oyako' ? '2人の 力で 生まれたよ！' : 'やったー！ 生まれたよ！';
       const [x, y] = centerOf($('.hatch-stage'));
       FX.burst(x, y, 90, 1.5);
       FX.rain(140);
@@ -865,9 +898,66 @@
   }
 
   /* ---------------------------------------------------------
+     親子コース：2人で 同時に おさえて たまごを かえす
+     --------------------------------------------------------- */
+  const Hold = {
+    NEED: 1300, // 2人で おさえつづける 時間
+    done: null, timer: 0, on: { child: new Set(), parent: new Set() },
+    start(done) {
+      this.done = done;
+      this.on.child.clear(); this.on.parent.clear();
+      $('#screen-hatch').classList.add('holding');
+      $('#holdSkip').classList.remove('show');
+      this.update();
+      later(() => $('#holdSkip').classList.add('show'), 9000); // うまく おせない ときの ために
+    },
+    active() { return current === 'hatch' && !!this.done; },
+    down(who, e) {
+      if (!this.active()) return;
+      e.preventDefault();
+      // マウスは 1つしか おせないので、クリックで おしたままに できる
+      if (e.pointerType === 'mouse') {
+        if (!this.on[who].delete('mouse')) this.on[who].add('mouse');
+      } else this.on[who].add(e.pointerId);
+      Sound.tap();
+      this.update();
+    },
+    up(e) {
+      if (!this.active() || e.pointerType === 'mouse') return;
+      const hit = [this.on.child.delete(e.pointerId), this.on.parent.delete(e.pointerId)];
+      if (hit.some(Boolean)) this.update();
+    },
+    update() {
+      const c = this.on.child.size > 0, p = this.on.parent.size > 0;
+      $('#holdC').classList.toggle('on', c);
+      $('#holdP').classList.toggle('on', p);
+      clearTimeout(this.timer);
+      $('.hatch-stage').classList.toggle('charging', c && p);
+      $('#hatchText').textContent = c && p ? 'そのまま… そのまま…！'
+        : c ? 'おうちの 人も おさえてね！'
+        : p ? '子どもも おさえてね！'
+        : '2人で 手を おさえてね！';
+      if (c && p) this.timer = later(() => this.finish(), this.NEED);
+    },
+    finish() {
+      if (!this.active()) return;
+      const done = this.done;
+      this.done = null;
+      clearTimeout(this.timer);
+      $('.hatch-stage').classList.remove('charging');
+      $('#screen-hatch').classList.add('held');
+      $('#hatchText').textContent = 'あれれ？ たまごが…！';
+      done();
+    }
+  };
+  [['#holdC', 'child'], ['#holdP', 'parent']].forEach(([sel, who]) =>
+    $(sel).addEventListener('pointerdown', e => Hold.down(who, e)));
+  ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, e => Hold.up(e)));
+
+  /* ---------------------------------------------------------
      ずかん
      --------------------------------------------------------- */
-  const TAB_NAME = { hosu: '合わせて 10', from10: '10から 引く', guided: '練習', self: 'チャレンジ' };
+  const TAB_NAME = { hosu: '合わせて 10', from10: '10から 引く', guided: '練習', self: 'チャレンジ', oyako: '親子' };
   let zukanTab = 'hosu';
   function renderZukan() {
     const got = MONSTERS.filter(m => data.collection[m.id]).length;
@@ -944,6 +1034,7 @@
     del: () => delKey(),
     ok: () => submit(),
     replay: () => replayFly(),
+    holdskip: () => Hold.finish(),
     zcard: b => openZukanCard(+b.dataset.i),
     ztab: b => { zukanTab = b.dataset.course; renderZukan(); },
     close: () => closeModal(),
@@ -994,6 +1085,7 @@
     $('#ceggA').innerHTML = eggSVG('ce3', monById('mofuran').egg, false);
     $('#ceggB').innerHTML = eggSVG('ce4', monById('stegon').egg, false);
     $('#ceggEasy').innerHTML = eggSVG('ce1', monById('trikeran').egg, false);
+    $('#ceggOya').innerHTML = eggSVG('ce5', monById('mamoridora').egg, false);
     $('#ceggHard').innerHTML = eggSVG('ce2', monById('gaorex').egg, false);
     $$('.cegg .egg-svg').forEach(s => s.classList.remove('idle'));
     $('#decoL').innerHTML = renderMonster(monById('gaorex'));
