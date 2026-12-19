@@ -654,6 +654,10 @@
       el.textContent = '';
     });
     $$('.line').forEach(l => l.classList.remove('show'));
+    // 教科書の ように、10に ななめ線・10の 下に 答え・2つの 数字を 丸で かこむ
+    $('#sCl').parentNode.classList.remove('struck');
+    $('#cUnder').classList.remove('show');
+    $('#cPair').classList.remove('show');
     $('#prob').className = `prob panel mode-${game.course}`;
     if (isGuide() || game.course === 'hosu') {
       const cl = $('#sCl');
@@ -692,6 +696,7 @@
     game.stepMiss = 0;
     game.locked = false;
     if (s.line) $('#' + s.line).classList.add('show');
+    if (s.slot === 'sS2') $('#cPair').classList.add('show');
     curSlot().classList.add('active');
     updateAnswer();
     updateHint();
@@ -770,6 +775,11 @@
     el.textContent = s.val;
     el.classList.add('done');
     $$('#prob .focus').forEach(f => f.classList.remove('focus'));
+    if (s.slot === 'sS1') {
+      $('#sCl').parentNode.classList.add('struck');
+      $('#cUnder').textContent = s.val;
+      $('#cUnder').classList.add('show');
+    }
     game.step++;
     if (game.step >= game.steps.length) {
       // すばやく いえたか（まちがえずに 3びょう いない）
